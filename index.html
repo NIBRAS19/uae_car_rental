@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>DriveUAE — Premium Car Rental</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0a0c10;--bg2:#0f1117;--bg3:#14161e;--card:#181c26;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.12);
+  --text:#e8eaf2;--muted:#7880a0;--hint:#3a3d52;
+  --blue:#1a8fff;--blue2:#3ba0ff;--blue-bg:rgba(26,143,255,0.1);--blue-dim:rgba(26,143,255,0.06);
+  --gold:#f5a623;--gold-bg:rgba(245,166,35,0.1);
+  --green:#00c896;--green-bg:rgba(0,200,150,0.08);
+  --red:#ff4d6a;--red-bg:rgba(255,77,106,0.08);
+  --white:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-weight:300;overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;padding:0 5%;transition:all 0.4s;}
+nav.scrolled{background:rgba(10,12,16,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-mark{width:36px;height:36px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.logo-name{font-family:'Rajdhani',sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:0.06em;color:var(--white);}
+.logo-name span{color:var(--blue);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:0.78rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:0.04em;transition:color 0.2s;}
+.nav-links a:hover{color:var(--blue);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-tab{display:flex;background:var(--bg3);border-radius:8px;padding:3px;gap:2px;}
+.nav-tab-btn{padding:7px 16px;border:none;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:0.76rem;font-weight:500;cursor:pointer;border-radius:6px;transition:all 0.2s;}
+.nav-tab-btn.active{background:var(--blue);color:#fff;}
+.nav-book-btn{background:var(--blue);color:#fff;border:none;padding:9px 22px;border-radius:8px;font-family:'Inter',sans-serif;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.nav-book-btn:hover{background:var(--blue2);}
+
+/* ── HERO ── */
+.hero{height:100vh;background:var(--bg2);display:flex;align-items:center;padding:0 5%;position:relative;overflow:hidden;}
+.hero-road{position:absolute;bottom:0;left:0;right:0;height:35%;background:linear-gradient(to top,rgba(26,143,255,0.04),transparent);border-top:1px solid rgba(26,143,255,0.06);}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(26,143,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(26,143,255,0.03) 1px,transparent 1px);background-size:60px 60px;}
+.hero-glow{position:absolute;top:20%;right:10%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(26,143,255,0.08) 0%,transparent 70%);}
+.hero-content{position:relative;z-index:2;max-width:640px;}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:22px;animation:fadeUp 0.7s ease both;}
+.he-line{width:36px;height:2px;background:var(--blue);}
+.he-text{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--blue);font-weight:500;}
+.hero h1{font-family:'Rajdhani',sans-serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:700;line-height:1.05;letter-spacing:0.02em;margin-bottom:18px;}
+.hero h1 .l1{display:block;animation:fadeUp 0.7s 0.1s ease both;opacity:0;}
+.hero h1 .l2{display:block;color:var(--blue);animation:fadeUp 0.7s 0.2s ease both;opacity:0;}
+.hero h1 .l3{display:block;animation:fadeUp 0.7s 0.3s ease both;opacity:0;}
+.hero-sub{font-size:0.95rem;color:var(--muted);line-height:1.8;max-width:460px;margin-bottom:36px;animation:fadeUp 0.7s 0.4s ease both;opacity:0;}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;animation:fadeUp 0.7s 0.5s ease both;opacity:0;}
+.hbadge{display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border2);padding:7px 14px;border-radius:8px;font-size:0.75rem;color:rgba(255,255,255,0.7);font-weight:500;}
+.hero-car{position:absolute;right:3%;bottom:18%;z-index:2;font-size:12rem;animation:carFloat 4s ease-in-out infinite;}
+@keyframes carFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-16px);}}
+.hero-scroll{position:absolute;bottom:28px;left:5%;z-index:2;display:flex;align-items:center;gap:10px;color:var(--hint);font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;animation:fadeIn 1s 1s ease both;opacity:0;}
+.scroll-bar{width:1px;height:40px;background:rgba(26,143,255,0.2);position:relative;overflow:hidden;}
+.scroll-bar::after{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:var(--blue);animation:scrollAnim 2s ease-in-out infinite;}
+@keyframes scrollAnim{0%{top:0;opacity:1;}100%{top:100%;opacity:0;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* ── SEARCH BAR ── */
+.search-section{background:var(--bg2);padding:0 5% 40px;position:relative;z-index:10;}
+.search-card{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:20px 24px;}
+.search-tabs{display:flex;gap:4px;margin-bottom:20px;}
+.stab{padding:8px 20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:0.8rem;font-weight:500;cursor:pointer;border-radius:8px;transition:all 0.2s;}
+.stab.active{background:var(--blue-bg);border-color:rgba(26,143,255,0.3);color:var(--blue);}
+.search-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:12px;align-items:end;}
+.sg-group{display:flex;flex-direction:column;gap:5px;}
+.sg-label{font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);}
+.sg-input,.sg-select{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:'Inter',sans-serif;font-size:0.85rem;padding:10px 14px;border-radius:10px;outline:none;transition:border-color 0.2s;width:100%;}
+.sg-input:focus,.sg-select:focus{border-color:var(--blue);}
+.sg-select option{background:var(--bg3);}
+.search-btn{background:var(--blue);color:#fff;border:none;padding:12px 28px;border-radius:10px;font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 0.2s;height:44px;}
+.search-btn:hover{background:var(--blue2);transform:translateY(-1px);}
+
+/* ── SECTIONS ── */
+section{padding:70px 5%;}
+.sec-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.se-line{width:28px;height:2px;background:var(--blue);}
+.se-tag{font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--blue);font-weight:500;}
+.sec-title{font-family:'Rajdhani',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;letter-spacing:0.02em;margin-bottom:10px;}
+.sec-sub{color:var(--muted);font-size:0.88rem;line-height:1.8;max-width:500px;}
+
+/* ── FLEET ── */
+.fleet-section{background:var(--bg2);}
+.fleet-filters{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap;}
+.ff-btn{padding:7px 18px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:0.78rem;font-weight:500;border-radius:20px;cursor:pointer;transition:all 0.2s;}
+.ff-btn.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+.ff-btn:hover:not(.active){border-color:var(--blue);color:var(--blue);}
+.fleet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;}
+.car-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.3s;cursor:pointer;position:relative;}
+.car-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 12px 40px rgba(26,143,255,0.08);}
+.car-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:5rem;background:var(--bg3);position:relative;}
+.car-badges{position:absolute;top:12px;left:12px;display:flex;gap:6px;}
+.cbadge{font-size:0.62rem;font-weight:700;padding:3px 9px;border-radius:6px;text-transform:uppercase;letter-spacing:0.06em;}
+.cb-avail{background:var(--green-bg);color:var(--green);border:1px solid rgba(0,200,150,0.2);}
+.cb-hot{background:var(--gold-bg);color:var(--gold);border:1px solid rgba(245,166,35,0.2);}
+.cb-new{background:var(--blue-bg);color:var(--blue);border:1px solid rgba(26,143,255,0.2);}
+.cb-booked{background:var(--red-bg);color:var(--red);border:1px solid rgba(255,77,106,0.2);}
+.car-save{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(10,12,16,0.7);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:0.85rem;cursor:pointer;transition:all 0.2s;}
+.car-save:hover,.car-save.saved{background:var(--red-bg);border-color:rgba(255,77,106,0.3);}
+.car-body{padding:18px;}
+.car-brand{font-size:0.68rem;font-weight:600;color:var(--blue);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px;}
+.car-name{font-family:'Rajdhani',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:0.04em;margin-bottom:8px;}
+.car-specs{display:flex;gap:14px;margin-bottom:14px;flex-wrap:wrap;}
+.spec{display:flex;align-items:center;gap:5px;font-size:0.72rem;color:var(--muted);}
+.spec-icon{font-size:0.85rem;}
+.car-price-row{display:flex;align-items:center;justify-content:space-between;}
+.car-price{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:var(--white);}
+.car-price small{font-size:0.7rem;font-weight:400;color:var(--muted);font-family:'Inter',sans-serif;}
+.book-car-btn{background:var(--blue-bg);color:var(--blue);border:1px solid rgba(26,143,255,0.2);padding:8px 18px;border-radius:8px;font-family:'Inter',sans-serif;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.book-car-btn:hover{background:var(--blue);color:#fff;}
+.book-car-btn.booked{background:var(--red-bg);color:var(--red);border-color:rgba(255,77,106,0.2);pointer-events:none;}
+
+/* ── WHY US ── */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:48px;}
+.why-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;transition:all 0.3s;}
+.why-card:hover{border-color:rgba(26,143,255,0.2);transform:translateY(-3px);}
+.why-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:14px;}
+.wi-blue{background:var(--blue-bg);}
+.wi-gold{background:var(--gold-bg);}
+.wi-green{background:var(--green-bg);}
+.wi-red{background:var(--red-bg);}
+.why-title{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;letter-spacing:0.04em;margin-bottom:6px;}
+.why-text{font-size:0.8rem;color:var(--muted);line-height:1.65;}
+
+/* ── BOOKING MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;max-width:780px;width:100%;max-height:90vh;overflow-y:auto;animation:mIn 0.3s ease;}
+@keyframes mIn{from{opacity:0;transform:scale(0.95);}to{opacity:1;transform:scale(1);}}
+.modal-header{padding:22px 28px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.modal-title{font-family:'Rajdhani',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:0.04em;}
+.modal-close{width:32px;height:32px;border-radius:8px;border:1px solid var(--border2);background:transparent;color:var(--muted);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.modal-close:hover{background:var(--bg3);color:var(--text);}
+.modal-steps{display:flex;padding:16px 28px;border-bottom:1px solid var(--border);gap:0;}
+.mstep{flex:1;text-align:center;}
+.mstep-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;margin:0 auto 6px;transition:all 0.3s;}
+.mstep .mstep-circle{background:var(--bg3);color:var(--muted);border:1px solid var(--border);}
+.mstep.active .mstep-circle{background:var(--blue);color:#fff;border-color:var(--blue);}
+.mstep.done .mstep-circle{background:var(--green);color:#fff;border-color:var(--green);}
+.mstep-label{font-size:0.65rem;color:var(--muted);font-weight:500;}
+.mstep.active .mstep-label{color:var(--blue);}
+.mstep.done .mstep-label{color:var(--green);}
+.modal-body{padding:24px 28px;}
+.mpanel{display:none;animation:panelIn 0.25s ease;}
+.mpanel.active{display:block;}
+@keyframes panelIn{from{opacity:0;transform:translateX(8px);}to{opacity:1;transform:translateX(0);}}
+
+/* ── MODAL CAR SUMMARY ── */
+.car-summary-bar{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;align-items:center;gap:16px;margin-bottom:22px;}
+.csb-emoji{font-size:2.5rem;flex-shrink:0;}
+.csb-name{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:0.04em;}
+.csb-specs{font-size:0.75rem;color:var(--muted);}
+.csb-price{margin-left:auto;text-align:right;}
+.csb-price-val{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:var(--blue);}
+.csb-price-label{font-size:0.68rem;color:var(--muted);}
+
+/* ── FORM ELEMENTS ── */
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
+.fg label{font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);}
+.fg input,.fg select,.fg textarea{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:300;padding:10px 14px;border-radius:10px;outline:none;transition:border-color 0.2s;width:100%;}
+.fg input:focus,.fg select:focus{border-color:var(--blue);}
+.fg select option{background:var(--bg3);}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+/* ── EXTRAS ── */
+.extras-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.extra-item{border:1.5px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;transition:all 0.2s;display:flex;align-items:flex-start;gap:10px;}
+.extra-item:hover{border-color:var(--blue2);}
+.extra-item.selected{border-color:var(--blue);background:var(--blue-dim);}
+.extra-icon{font-size:1.2rem;flex-shrink:0;}
+.extra-name{font-size:0.82rem;font-weight:600;margin-bottom:2px;}
+.extra-desc{font-size:0.72rem;color:var(--muted);}
+.extra-price{font-size:0.8rem;font-weight:700;color:var(--blue);margin-top:4px;}
+.extra-check{width:18px;height:18px;border-radius:50%;border:2px solid var(--border2);margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.65rem;transition:all 0.2s;}
+.extra-item.selected .extra-check{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+/* ── ORDER SUMMARY ── */
+.order-summary{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:20px;}
+.os-row{display:flex;justify-content:space-between;padding:7px 0;font-size:0.83rem;border-bottom:1px solid var(--border);}
+.os-row:last-child{border:none;font-weight:600;font-size:0.92rem;padding-top:12px;}
+.os-label{color:var(--muted);}
+.os-val{color:var(--text);}
+.os-total{color:var(--blue);font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;}
+
+/* ── PAYMENT METHODS ── */
+.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+.pay-card{border:1.5px solid var(--border);border-radius:10px;padding:14px;text-align:center;cursor:pointer;transition:all 0.2s;}
+.pay-card:hover{border-color:var(--blue2);}
+.pay-card.selected{border-color:var(--blue);background:var(--blue-dim);}
+.pay-icon{font-size:1.3rem;margin-bottom:6px;}
+.pay-name{font-size:0.78rem;font-weight:600;}
+.pay-sub{font-size:0.65rem;color:var(--muted);}
+
+/* ── CONFIRM ── */
+.confirm-box{text-align:center;padding:16px 0;}
+.confirm-icon{width:68px;height:68px;background:var(--green-bg);border:1px solid rgba(0,200,150,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 18px;}
+.booking-ref{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:10px 20px;font-family:monospace;font-size:1rem;letter-spacing:0.12em;color:var(--blue);display:inline-block;margin:12px auto;}
+.confirm-details{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px;margin:16px 0;text-align:left;}
+.cd-row{display:flex;gap:8px;font-size:0.82rem;padding:4px 0;}
+.cd-label{color:var(--muted);min-width:90px;flex-shrink:0;}
+.cd-val{color:var(--text);}
+.wa-btn-big{background:#25d366;color:#fff;border:none;padding:13px 28px;border-radius:10px;font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:opacity 0.2s;}
+.wa-btn-big:hover{opacity:0.88;}
+
+/* ── MODAL FOOTER ── */
+.modal-footer{padding:16px 28px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;}
+.mbtn-back{padding:10px 20px;border-radius:10px;border:1px solid var(--border2);background:transparent;font-family:'Inter',sans-serif;font-size:0.84rem;cursor:pointer;color:var(--muted);transition:all 0.2s;}
+.mbtn-back:hover{background:var(--bg3);color:var(--text);}
+.mbtn-next{padding:11px 26px;border-radius:10px;border:none;background:var(--blue);color:#fff;font-family:'Inter',sans-serif;font-size:0.84rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.mbtn-next:hover{background:var(--blue2);}
+.mbtn-next.gold{background:var(--gold);color:#0a0c10;}
+.mbtn-next.green{background:var(--green);color:#0a0c10;}
+
+/* ── ADMIN PANEL ── */
+.admin-panel{background:var(--bg2);padding:40px 5%;}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.as{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;}
+.as-n{font-family:'Rajdhani',sans-serif;font-size:1.8rem;font-weight:700;margin-bottom:4px;}
+.as-l{font-size:0.72rem;color:var(--muted);}
+.as.blue .as-n{color:var(--blue);}
+.as.green .as-n{color:var(--green);}
+.as.gold .as-n{color:var(--gold);}
+.as.red .as-n{color:var(--red);}
+.bookings-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--border);}
+.bookings-table th{background:var(--bg3);padding:10px 14px;font-size:0.68rem;font-weight:600;color:var(--muted);text-align:left;border-bottom:1px solid var(--border);letter-spacing:0.06em;text-transform:uppercase;}
+.bookings-table td{padding:12px 14px;font-size:0.82rem;border-bottom:1px solid var(--bg3);vertical-align:middle;}
+.bookings-table tr:last-child td{border:none;}
+.bookings-table tr:hover td{background:var(--bg3);}
+.status-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:0.68rem;font-weight:600;}
+.sp-confirmed{background:var(--green-bg);color:var(--green);}
+.sp-pending{background:var(--gold-bg);color:var(--gold);}
+.sp-active{background:var(--blue-bg);color:var(--blue);}
+.sp-completed{background:rgba(255,255,255,0.06);color:var(--muted);}
+.act-btn{padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:transparent;font-family:'Inter',sans-serif;font-size:0.7rem;font-weight:500;cursor:pointer;color:var(--muted);transition:all 0.2s;}
+.act-btn:hover{background:var(--bg3);}
+.act-btn.blue{color:var(--blue);border-color:rgba(26,143,255,0.25);}
+.act-btn.blue:hover{background:var(--blue-bg);}
+
+/* ── VIEWS ── */
+.view{display:none;}
+.view.active{display:block;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--card);color:var(--text);border:1px solid var(--border2);padding:10px 18px;border-radius:10px;font-size:0.82rem;z-index:9999;opacity:0;transition:all 0.3s;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;}
+.testi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color 0.3s;}
+.testi:hover{border-color:rgba(26,143,255,0.15);}
+.testi-stars{color:var(--gold);font-size:0.75rem;margin-bottom:10px;}
+.testi-text{font-size:0.83rem;color:var(--muted);line-height:1.75;margin-bottom:16px;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:10px;}
+.testi-av{width:34px;height:34px;border-radius:50%;background:var(--blue-bg);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:var(--blue);}
+.testi-name{font-size:0.82rem;font-weight:600;}
+.testi-role{font-size:0.7rem;color:var(--muted);}
+
+/* ── FOOTER ── */
+footer{background:rgb(6,7,9);padding:48px 5% 24px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:36px;}
+.footer-logo{font-family:'Rajdhani',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:0.06em;color:var(--white);margin-bottom:10px;}
+.footer-logo span{color:var(--blue);}
+.footer-desc{font-size:0.78rem;color:rgba(255,255,255,0.2);line-height:1.85;margin-bottom:16px;}
+.footer-badges{display:flex;gap:7px;flex-wrap:wrap;}
+.fb{border:1px solid rgba(255,255,255,0.08);padding:3px 9px;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.18);}
+.footer-col h4{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.18);margin-bottom:14px;}
+.footer-col a{display:block;font-size:0.78rem;color:rgba(255,255,255,0.18);text-decoration:none;margin-bottom:9px;transition:color 0.2s;}
+.footer-col a:hover{color:var(--blue);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.04);padding-top:20px;display:flex;justify-content:space-between;font-size:0.7rem;color:rgba(255,255,255,0.12);flex-wrap:wrap;gap:8px;}
+.rta-badge{background:var(--blue-bg);border:1px solid rgba(26,143,255,0.15);padding:3px 10px;color:rgba(26,143,255,0.7);font-size:0.65rem;letter-spacing:0.06em;}
+
+@media(max-width:768px){
+  .nav-links,.hero-car{display:none;}
+  .hero-content{max-width:100%;}
+  .search-grid{grid-template-columns:1fr 1fr;}
+  .fleet-grid,.testi-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .admin-stats{grid-template-columns:1fr 1fr;}
+  .extras-grid,.pay-grid,.fg-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <div class="logo-mark">🚗</div>
+      <span class="logo-name">DRIVE<span>UAE</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#fleet">Fleet</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-tab">
+        <button class="nav-tab-btn active" onclick="showMainView('home',this)">Customer</button>
+        <button class="nav-tab-btn" onclick="showMainView('admin',this)">Admin</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HOME VIEW ═══ -->
+<div class="view active" id="view-home">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-road"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><div class="he-line"></div><span class="he-text">Dubai · Abu Dhabi · UAE</span></div>
+    <h1>
+      <span class="l1">DRIVE</span>
+      <span class="l2">ANYTHING</span>
+      <span class="l3">ANYWHERE</span>
+    </h1>
+    <p class="hero-sub">Premium car rental across the UAE. Sedans, SUVs, sports cars and luxury vehicles. Book in minutes, pick up in hours.</p>
+    <div class="hero-badges">
+      <span class="hbadge">🚗 80+ Vehicles</span>
+      <span class="hbadge">📍 Dubai & Abu Dhabi</span>
+      <span class="hbadge">⚡ Instant Confirmation</span>
+      <span class="hbadge">🛡️ Full Insurance</span>
+    </div>
+  </div>
+  <div class="hero-car">🚗</div>
+  <div class="hero-scroll"><div class="scroll-bar"></div><span>Scroll</span></div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-section">
+  <div class="search-card">
+    <div class="search-tabs">
+      <button class="stab active" onclick="setSearchTab('daily',this)">Daily Rental</button>
+      <button class="stab" onclick="setSearchTab('weekly',this)">Weekly Rental</button>
+      <button class="stab" onclick="setSearchTab('monthly',this)">Monthly Rental</button>
+      <button class="stab" onclick="setSearchTab('chauffeur',this)">With Chauffeur</button>
+    </div>
+    <div class="search-grid">
+      <div class="sg-group"><div class="sg-label">Pickup Location</div>
+        <select class="sg-select" id="s-location">
+          <option value="">Select location</option>
+          <option>Dubai International Airport</option>
+          <option>Dubai Marina</option>
+          <option>Downtown Dubai</option>
+          <option>Deira, Dubai</option>
+          <option>Abu Dhabi Airport</option>
+          <option>Abu Dhabi City</option>
+          <option>Sharjah</option>
+        </select>
+      </div>
+      <div class="sg-group"><div class="sg-label">Pickup Date</div><input type="date" class="sg-input" id="s-from"/></div>
+      <div class="sg-group"><div class="sg-label">Return Date</div><input type="date" class="sg-input" id="s-to"/></div>
+      <div class="sg-group"><div class="sg-label">Car Category</div>
+        <select class="sg-select" id="s-cat">
+          <option value="">All categories</option>
+          <option value="economy">Economy</option>
+          <option value="sedan">Sedan</option>
+          <option value="suv">SUV</option>
+          <option value="luxury">Luxury</option>
+          <option value="sports">Sports</option>
+          <option value="van">Van / MPV</option>
+        </select>
+      </div>
+      <button class="search-btn" onclick="searchCars()">Search Cars</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLEET -->
+<section class="fleet-section" id="fleet">
+  <div class="sec-eyebrow"><div class="se-line"></div><span class="se-tag">Our fleet</span></div>
+  <div class="sec-title">Choose Your Ride</div>
+  <p class="sec-sub" style="margin-bottom:28px;">80+ vehicles available across Dubai and Abu Dhabi. All cars include basic insurance, 24/7 roadside assistance, and unlimited km options.</p>
+  <div class="fleet-filters">
+    <button class="ff-btn active" onclick="filterFleet('all',this)">All Cars</button>
+    <button class="ff-btn" onclick="filterFleet('economy',this)">Economy</button>
+    <button class="ff-btn" onclick="filterFleet('sedan',this)">Sedan</button>
+    <button class="ff-btn" onclick="filterFleet('suv',this)">SUV</button>
+    <button class="ff-btn" onclick="filterFleet('luxury',this)">Luxury</button>
+    <button class="ff-btn" onclick="filterFleet('sports',this)">Sports</button>
+  </div>
+  <div class="fleet-grid" id="fleet-grid"></div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="sec-eyebrow"><div class="se-line"></div><span class="se-tag">Why choose us</span></div>
+  <div class="sec-title">More Than Just a Car</div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon wi-blue">⚡</div><div class="why-title">INSTANT CONFIRMATION</div><div class="why-text">Book online and receive confirmation in under 60 seconds. No waiting, no back-and-forth calls.</div></div>
+    <div class="why-card"><div class="why-icon wi-gold">🛡️</div><div class="why-title">FULL INSURANCE INCLUDED</div><div class="why-text">All rentals include comprehensive UAE insurance. Optional CDW and super cover available.</div></div>
+    <div class="why-card"><div class="why-icon wi-green">🚗</div><div class="why-title">FREE DELIVERY</div><div class="why-text">Free car delivery to any Dubai or Abu Dhabi location. Airport pickups available 24/7.</div></div>
+    <div class="why-card"><div class="why-icon wi-blue">📱</div><div class="why-title">WHATSAPP SUPPORT</div><div class="why-text">Our team is available on WhatsApp around the clock. Real humans, not bots.</div></div>
+    <div class="why-card"><div class="why-icon wi-gold">🔑</div><div class="why-title">NO HIDDEN FEES</div><div class="why-text">The price you see is the price you pay. No surprise charges at pickup or return.</div></div>
+    <div class="why-card"><div class="why-icon wi-green">🌍</div><div class="why-title">TOURIST-FRIENDLY</div><div class="why-text">International driving licence accepted. We assist with UAE driving permit for all nationalities.</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews" style="background:var(--bg2);">
+  <div class="sec-eyebrow"><div class="se-line"></div><span class="se-tag">Customer reviews</span></div>
+  <div class="sec-title">What Our Customers Say</div>
+  <div class="testi-grid">
+    <div class="testi"><div class="testi-stars">★★★★★</div><p class="testi-text">"Booked a Range Rover for the week and it was delivered to Dubai Marina within 2 hours. Immaculate condition, full tank. Will never use another rental company."</p><div class="testi-author"><div class="testi-av">KA</div><div><div class="testi-name">Khalid Al Ameri</div><div class="testi-role">Dubai Resident</div></div></div></div>
+    <div class="testi"><div class="testi-stars">★★★★★</div><p class="testi-text">"As a tourist from India, I was nervous about renting in UAE. DriveUAE made everything simple — they accepted my international licence and gave me a perfect sedan for 10 days."</p><div class="testi-author"><div class="testi-av">RM</div><div><div class="testi-name">Raj Menon</div><div class="testi-role">Tourist — Dubai</div></div></div></div>
+    <div class="testi"><div class="testi-stars">★★★★★</div><p class="testi-text">"Rented a Mustang for my birthday weekend. The booking was done in 5 minutes on my phone. The car was stunning. 100% recommend for anyone wanting something special."</p><div class="testi-author"><div class="testi-av">SF</div><div><div class="testi-name">Sarah Al Falasi</div><div class="testi-role">Abu Dhabi Resident</div></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;flex-wrap:wrap;">
+    <div>
+      <div class="sec-eyebrow"><div class="se-line"></div><span class="se-tag">Get in touch</span></div>
+      <div class="sec-title">Need Help Choosing?</div>
+      <p class="sec-sub" style="margin-bottom:32px;">Our team speaks Arabic, English, Hindi, Tagalog, and Urdu. Call, WhatsApp, or visit our showroom.</p>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;"><span style="font-size:1.2rem;">📞</span><div><div style="font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px;">Phone</div><div style="font-size:0.9rem;">+971 4 555 7700</div></div></div>
+        <div style="display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;"><span style="font-size:1.2rem;">💬</span><div><div style="font-size:0.68px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px;font-size:0.68rem;">WhatsApp</div><div style="font-size:0.9rem;">+971 50 555 7701</div></div></div>
+        <div style="display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;"><span style="font-size:1.2rem;">📍</span><div><div style="font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px;">Showroom</div><div style="font-size:0.9rem;">Al Quoz, Dubai & Airport Road, Abu Dhabi</div></div></div>
+      </div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:28px;">
+      <div style="font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:0.04em;margin-bottom:4px;">Quick Enquiry</div>
+      <div style="font-size:0.78rem;color:var(--muted);margin-bottom:20px;">We'll call you back within 30 minutes</div>
+      <div class="fg"><label>Your Name</label><input type="text" placeholder="Mohammed Al Rashid"/></div>
+      <div class="fg"><label>Phone / WhatsApp</label><input type="tel" placeholder="+971 50 XXX XXXX"/></div>
+      <div class="fg"><label>What are you looking for?</label><input type="text" placeholder="e.g. SUV for 1 week, airport pickup needed"/></div>
+      <button style="width:100%;background:var(--blue);color:#fff;border:none;padding:13px;border-radius:10px;font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.2s;margin-top:4px;" onclick="showToast('Enquiry received! We\'ll call you within 30 minutes.')">Send Enquiry</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">DRIVE<span>UAE</span></div>
+      <p class="footer-desc">UAE's premier online car rental platform. 80+ vehicles, instant booking, free delivery across Dubai and Abu Dhabi. RTA registered, fully insured fleet.</p>
+      <div class="footer-badges">
+        <span class="fb">RTA Registered</span><span class="fb">MOI Approved</span>
+        <span class="fb">24/7 Support</span><span class="fb">Since 2015</span>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Fleet</h4><a href="#">Economy Cars</a><a href="#">Sedans</a><a href="#">SUVs</a><a href="#">Luxury Cars</a><a href="#">Sports Cars</a></div>
+    <div class="footer-col"><h4>Services</h4><a href="#">Daily Rental</a><a href="#">Monthly Rental</a><a href="#">Airport Pickup</a><a href="#">Chauffeur Service</a><a href="#">Corporate</a></div>
+    <div class="footer-col"><h4>Contact</h4><a href="#">+971 4 555 7700</a><a href="#">WhatsApp Us</a><a href="#">Al Quoz, Dubai</a><a href="#">Abu Dhabi Office</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 DriveUAE Car Rental LLC. All rights reserved.</span>
+    <span class="rta-badge">RTA License: CAR-XXXXXX</span>
+  </div>
+</footer>
+
+</div><!-- end view-home -->
+
+<!-- ═══ ADMIN VIEW ═══ -->
+<div class="view" id="view-admin">
+  <div class="admin-panel" style="padding-top:90px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+      <div><div style="font-family:'Rajdhani',sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:0.04em;">Fleet & Bookings Dashboard</div><div style="font-size:0.8rem;color:var(--muted);">DriveUAE — Admin Panel</div></div>
+      <div style="font-size:0.78rem;color:var(--muted);background:var(--card);padding:8px 16px;border-radius:8px;border:1px solid var(--border);" id="admin-date"></div>
+    </div>
+    <div class="admin-stats">
+      <div class="as blue"><div class="as-n" id="a-total">0</div><div class="as-l">Total bookings</div></div>
+      <div class="as green"><div class="as-n" id="a-active">0</div><div class="as-l">Active rentals</div></div>
+      <div class="as gold"><div class="as-n" id="a-revenue">AED 0</div><div class="as-l">This month revenue</div></div>
+      <div class="as red"><div class="as-n" id="a-available">0</div><div class="as-l">Available cars</div></div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.88rem;font-weight:600;">Recent Bookings</span>
+        <button style="border:1px solid var(--border2);background:transparent;color:var(--muted);padding:6px 14px;border-radius:7px;font-family:'Inter',sans-serif;font-size:0.75rem;cursor:pointer;" onclick="showToast('Exporting to Excel...')">📥 Export</button>
+      </div>
+      <table class="bookings-table" id="bookings-table">
+        <thead><tr><th>Ref #</th><th>Customer</th><th>Car</th><th>From</th><th>To</th><th>Days</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="bookings-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="booking-modal" onclick="closeModalBg(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-title">Book Your Car</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-steps">
+      <div class="mstep active" id="ms1"><div class="mstep-circle">1</div><div class="mstep-label">Your Details</div></div>
+      <div class="mstep" id="ms2"><div class="mstep-circle">2</div><div class="mstep-label">Dates & Location</div></div>
+      <div class="mstep" id="ms3"><div class="mstep-circle">3</div><div class="mstep-label">Extras</div></div>
+      <div class="mstep" id="ms4"><div class="mstep-circle">4</div><div class="mstep-label">Payment</div></div>
+    </div>
+    <div class="modal-body">
+      <div class="car-summary-bar" id="car-summary-bar"></div>
+
+      <!-- STEP 1 -->
+      <div class="mpanel active" id="mp1">
+        <div class="fg-row">
+          <div class="fg"><label>Full Name *</label><input type="text" id="b-name" placeholder="Mohammed Al Rashid"/></div>
+          <div class="fg"><label>Phone / WhatsApp *</label><input type="tel" id="b-phone" placeholder="+971 50 XXX XXXX"/></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Email Address</label><input type="email" id="b-email" placeholder="you@email.com"/></div>
+          <div class="fg"><label>Nationality</label>
+            <select id="b-nat">
+              <option value="">Select</option>
+              <option>Emirati</option><option>Indian</option><option>Pakistani</option>
+              <option>British</option><option>Filipino</option><option>Egyptian</option><option>American</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Emirates ID / Passport No. *</label><input type="text" id="b-id" placeholder="784-XXXX-XXXXXXX-X"/></div>
+          <div class="fg"><label>Driving Licence No. *</label><input type="text" id="b-licence" placeholder="Licence number"/></div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="mpanel" id="mp2">
+        <div class="fg-row">
+          <div class="fg"><label>Pickup Date *</label><input type="date" id="b-from"/></div>
+          <div class="fg"><label>Return Date *</label><input type="date" id="b-to"/></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Pickup Location *</label>
+            <select id="b-location">
+              <option value="">Select pickup point</option>
+              <option>Dubai International Airport T1</option>
+              <option>Dubai International Airport T3</option>
+              <option>Dubai Marina</option>
+              <option>Downtown Dubai</option>
+              <option>Deira, Dubai</option>
+              <option>Al Quoz Showroom, Dubai</option>
+              <option>Abu Dhabi Airport</option>
+              <option>Abu Dhabi City Centre</option>
+              <option>Sharjah</option>
+              <option>Deliver to my address (+AED 50)</option>
+            </select>
+          </div>
+          <div class="fg"><label>Return Location</label>
+            <select id="b-return-loc">
+              <option value="same">Same as pickup</option>
+              <option>Different location (+AED 100)</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg"><label>Flight Number (if airport pickup)</label><input type="text" id="b-flight" placeholder="e.g. EK 502"/></div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="mpanel" id="mp3">
+        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:16px;">Enhance your rental experience with optional add-ons:</div>
+        <div class="extras-grid" id="extras-grid"></div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="mpanel" id="mp4">
+        <div class="order-summary" id="order-summary"></div>
+        <div style="font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Payment Method</div>
+        <div class="pay-grid">
+          <div class="pay-card selected" id="pay-card" onclick="selPay('card')"><div class="pay-icon">💳</div><div class="pay-name">Card</div><div class="pay-sub">Visa / Mastercard</div></div>
+          <div class="pay-card" id="pay-cash" onclick="selPay('cash')"><div class="pay-icon">💵</div><div class="pay-name">Cash</div><div class="pay-sub">Pay at pickup</div></div>
+          <div class="pay-card" id="pay-tabby" onclick="selPay('tabby')"><div class="pay-icon">🔄</div><div class="pay-name">TABBY</div><div class="pay-sub">4 installments</div></div>
+        </div>
+        <div id="card-form">
+          <div class="fg"><label>Card Number</label><input type="text" placeholder="1234  5678  9012  3456" maxlength="19"/></div>
+          <div class="fg-row">
+            <div class="fg"><label>Expiry</label><input type="text" placeholder="MM / YY"/></div>
+            <div class="fg"><label>CVV</label><input type="text" placeholder="123" maxlength="3"/></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5: CONFIRM -->
+      <div class="mpanel" id="mp5">
+        <div class="confirm-box">
+          <div class="confirm-icon">🎉</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:0.04em;margin-bottom:6px;">BOOKING CONFIRMED!</div>
+          <div style="font-size:0.82rem;color:var(--muted);">Your booking reference:</div>
+          <div class="booking-ref" id="booking-ref">DR-000000</div>
+          <div class="confirm-details" id="confirm-details"></div>
+          <p style="font-size:0.78rem;color:var(--muted);margin:12px 0;">Our team will WhatsApp you within 30 minutes to confirm your pickup details.</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button class="wa-btn-big" onclick="showToast('WhatsApp confirmation sent!')">📱 Get WhatsApp Update</button>
+            <button class="mbtn-back" onclick="closeModal()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer" id="modal-footer">
+      <button class="mbtn-back" id="modal-back-btn" onclick="goModalStep(-1)" style="display:none">← Back</button>
+      <button class="mbtn-next" id="modal-next-btn" onclick="goModalStep(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──
+const FLEET = [
+  {id:1,brand:'Toyota',name:'Corolla',cat:'economy',emoji:'🚗',specs:{seats:5,trans:'Auto',fuel:'Petrol',ac:true},price:89,badge:'hot',available:true,color:'Silver'},
+  {id:2,brand:'Nissan',name:'Sunny',cat:'economy',emoji:'🚙',specs:{seats:5,trans:'Auto',fuel:'Petrol',ac:true},price:75,badge:'',available:true,color:'White'},
+  {id:3,brand:'Toyota',name:'Camry',cat:'sedan',emoji:'🚗',specs:{seats:5,trans:'Auto',fuel:'Petrol',ac:true},price:149,badge:'popular',available:true,color:'Pearl White'},
+  {id:4,brand:'Hyundai',name:'Sonata',cat:'sedan',emoji:'🚘',specs:{seats:5,trans:'Auto',fuel:'Petrol',ac:true},price:139,badge:'',available:true,color:'Black'},
+  {id:5,brand:'Toyota',name:'Prado',cat:'suv',emoji:'🚙',specs:{seats:7,trans:'Auto',fuel:'Petrol',ac:true},price:299,badge:'hot',available:true,color:'White'},
+  {id:6,brand:'Nissan',name:'Patrol',cat:'suv',emoji:'🚙',specs:{seats:7,trans:'Auto',fuel:'Petrol',ac:true},price:349,badge:'',available:true,color:'Silver'},
+  {id:7,brand:'Range Rover',name:'Sport',cat:'luxury',emoji:'🏎️',specs:{seats:5,trans:'Auto',fuel:'Petrol',ac:true},price:599,badge:'new',available:true,color:'Black'},
+  {id:8,brand:'Mercedes',name:'E-Class',cat:'luxury',emoji:'🚗',specs:{seats:5,trans:'Auto',fuel:'Petrol',ac:true},price:499,badge:'',available:true,color:'Silver'},
+  {id:9,brand:'BMW',name:'5 Series',cat:'luxury',emoji:'🚘',specs:{seats:5,trans:'Auto',fuel:'Petrol',ac:true},price:549,badge:'',available:false,color:'White'},
+  {id:10,brand:'Ford',name:'Mustang',cat:'sports',emoji:'🏎️',specs:{seats:4,trans:'Auto',fuel:'Petrol',ac:true},price:449,badge:'hot',available:true,color:'Red'},
+  {id:11,brand:'Chevrolet',name:'Camaro',cat:'sports',emoji:'🏎️',specs:{seats:4,trans:'Auto',fuel:'Petrol',ac:true},price:499,badge:'',available:true,color:'Black'},
+  {id:12,brand:'Toyota',name:'Hiace Van',cat:'van',emoji:'🚐',specs:{seats:12,trans:'Manual',fuel:'Diesel',ac:true},price:249,badge:'',available:true,color:'White'},
+];
+
+const EXTRAS = [
+  {id:'cdw',name:'Collision Damage Waiver',desc:'Reduces your excess to zero',price:59,icon:'🛡️',perDay:true},
+  {id:'gps',name:'GPS Navigation',desc:'Built-in navigator with UAE maps',price:25,icon:'🗺️',perDay:true},
+  {id:'child',name:'Child Safety Seat',desc:'Approved infant/toddler seat',price:30,icon:'👶',perDay:false},
+  {id:'driver',name:'Additional Driver',desc:'Add a second authorised driver',price:50,icon:'👤',perDay:false},
+  {id:'delivery',name:'Car Delivery',desc:'Deliver to your address in Dubai',price:50,icon:'🚚',perDay:false},
+  {id:'fuel',name:'Full Tank Option',desc:'Return the car empty — no fuel top-up',price:120,icon:'⛽',perDay:false},
+];
+
+let bookings = [
+  {ref:'DR-284751',name:'Khalid Al Shamsi',car:'Toyota Prado',from:'2025-03-20',to:'2025-03-25',days:5,total:1495,status:'active'},
+  {ref:'DR-284752',name:'Deepa Thomas',car:'Toyota Camry',from:'2025-03-22',to:'2025-03-24',days:2,total:298,status:'confirmed'},
+  {ref:'DR-284753',name:'Ahmed Hassan',car:'Ford Mustang',from:'2025-03-23',to:'2025-03-26',days:3,total:1347,status:'confirmed'},
+  {ref:'DR-284754',name:'Sarah Mitchell',car:'Range Rover Sport',from:'2025-03-18',to:'2025-03-23',days:5,total:2995,status:'completed'},
+  {ref:'DR-284755',name:'Raj Kumar',car:'Nissan Sunny',from:'2025-03-24',to:'2025-03-31',days:7,total:525,status:'confirmed'},
+];
+
+let savedCars = new Set();
+let selectedExtras = new Set();
+let modalStep = 1;
+let currentCarId = null;
+let payMethod = 'card';
+let currentFilter = 'all';
+let searchTab = 'daily';
+
+// ── RENDER FLEET ──
+function renderFleet(filter='all'){
+  const g = document.getElementById('fleet-grid');
+  const list = filter==='all'?FLEET:FLEET.filter(c=>c.cat===filter);
+  g.innerHTML = list.map(c=>`
+    <div class="car-card" onclick="openBooking(${c.id})">
+      <div class="car-img">
+        <div class="car-badges">
+          ${c.badge?`<span class="cbadge cb-${c.badge}">${{hot:'🔥 Popular',new:'New',popular:'Best Seller'}[c.badge]||c.badge}</span>`:''}
+          <span class="cbadge ${c.available?'cb-avail':'cb-booked'}">${c.available?'Available':'Booked'}</span>
+        </div>
+        <div class="car-save ${savedCars.has(c.id)?'saved':''}" onclick="event.stopPropagation();toggleSave(${c.id})">${savedCars.has(c.id)?'❤️':'🤍'}</div>
+        ${c.emoji}
+      </div>
+      <div class="car-body">
+        <div class="car-brand">${c.brand}</div>
+        <div class="car-name">${c.name}</div>
+        <div class="car-specs">
+          <div class="spec"><span class="spec-icon">👥</span>${c.specs.seats} seats</div>
+          <div class="spec"><span class="spec-icon">⚙️</span>${c.specs.trans}</div>
+          <div class="spec"><span class="spec-icon">⛽</span>${c.specs.fuel}</div>
+          <div class="spec"><span class="spec-icon">❄️</span>A/C</div>
+        </div>
+        <div class="car-price-row">
+          <div class="car-price">AED ${c.price}<small>/day</small></div>
+          <button class="book-car-btn ${!c.available?'booked':''}" onclick="event.stopPropagation();${c.available?`openBooking(${c.id})`:''}">${c.available?'Book Now':'Unavailable'}</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterFleet(cat,btn){
+  currentFilter=cat;
+  document.querySelectorAll('.ff-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderFleet(cat);
+}
+
+function toggleSave(id){
+  if(savedCars.has(id)) savedCars.delete(id); else savedCars.add(id);
+  renderFleet(currentFilter);
+  showToast(savedCars.has(id)?'❤️ Added to saved cars':'Removed from saved');
+}
+
+function searchCars(){
+  const cat=document.getElementById('s-cat').value;
+  document.getElementById('fleet').scrollIntoView({behavior:'smooth'});
+  if(cat){filterFleet(cat,document.querySelector(`.ff-btn[onclick*="${cat}"]`)||document.querySelector('.ff-btn'));}
+  showToast('Showing available cars for your dates');
+}
+
+function setSearchTab(tab,btn){
+  searchTab=tab;
+  document.querySelectorAll('.stab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── BOOKING MODAL ──
+function openBooking(id){
+  const car=FLEET.find(c=>c.id===id);
+  if(!car||!car.available){showToast('This car is currently unavailable');return;}
+  currentCarId=id;
+  modalStep=1;
+  selectedExtras=new Set();
+  payMethod='card';
+  document.getElementById('modal-title').textContent=`Book ${car.brand} ${car.name}`;
+  document.getElementById('car-summary-bar').innerHTML=`
+    <div class="csb-emoji">${car.emoji}</div>
+    <div><div class="csb-name">${car.brand} ${car.name}</div><div class="csb-specs">${car.specs.seats} seats · ${car.specs.trans} · ${car.specs.fuel} · A/C · ${car.color}</div></div>
+    <div class="csb-price"><div class="csb-price-val">AED ${car.price}</div><div class="csb-price-label">per day</div></div>`;
+  renderExtras();
+  updateModalUI();
+  document.getElementById('booking-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function renderExtras(){
+  const g=document.getElementById('extras-grid');
+  g.innerHTML=EXTRAS.map(e=>`
+    <div class="extra-item ${selectedExtras.has(e.id)?'selected':''}" onclick="toggleExtra('${e.id}')">
+      <span class="extra-icon">${e.icon}</span>
+      <div style="flex:1">
+        <div class="extra-name">${e.name}</div>
+        <div class="extra-desc">${e.desc}</div>
+        <div class="extra-price">AED ${e.price}${e.perDay?'/day':' flat'}</div>
+      </div>
+      <div class="extra-check">${selectedExtras.has(e.id)?'✓':''}</div>
+    </div>`).join('');
+}
+
+function toggleExtra(id){
+  if(selectedExtras.has(id)) selectedExtras.delete(id); else selectedExtras.add(id);
+  renderExtras();
+}
+
+function goModalStep(dir){
+  const newStep=modalStep+dir;
+  if(newStep<1||newStep>4) return;
+  if(dir>0){
+    if(modalStep===1){const name=document.getElementById('b-name').value,phone=document.getElementById('b-phone').value;if(!name||!phone){showToast('Please enter your name and phone');return;}}
+    if(modalStep===2){const from=document.getElementById('b-from').value,to=document.getElementById('b-to').value,loc=document.getElementById('b-location').value;if(!from||!to||!loc){showToast('Please select dates and pickup location');return;}if(new Date(to)<=new Date(from)){showToast('Return date must be after pickup date');return;}}
+    if(modalStep===3) buildOrderSummary();
+  }
+  modalStep=newStep;
+  updateModalUI();
+}
+
+function updateModalUI(){
+  for(let i=1;i<=5;i++) document.getElementById(`mp${i}`).classList.toggle('active',i===modalStep);
+  for(let i=1;i<=4;i++){
+    const s=document.getElementById(`ms${i}`);
+    s.classList.remove('active','done');
+    if(i<modalStep) s.classList.add('done');
+    else if(i===modalStep) s.classList.add('active');
+  }
+  document.getElementById('modal-back-btn').style.display=modalStep>1&&modalStep<5?'block':'none';
+  const nb=document.getElementById('modal-next-btn');
+  const mf=document.getElementById('modal-footer');
+  if(modalStep===4){nb.textContent='✓ Confirm Booking';nb.className='mbtn-next gold';nb.onclick=confirmBooking;}
+  else if(modalStep===5){mf.style.display='none';}
+  else{nb.textContent='Next →';nb.className='mbtn-next';nb.onclick=()=>goModalStep(1);}
+  if(modalStep<5) mf.style.display='flex';
+}
+
+function buildOrderSummary(){
+  const car=FLEET.find(c=>c.id===currentCarId);
+  const from=new Date(document.getElementById('b-from').value);
+  const to=new Date(document.getElementById('b-to').value);
+  const days=Math.max(1,Math.ceil((to-from)/(1000*60*60*24)));
+  const baseCost=car.price*days;
+  let extrasCost=0;
+  const extrasLines=[];
+  selectedExtras.forEach(eid=>{
+    const e=EXTRAS.find(x=>x.id===eid);
+    const cost=e.perDay?e.price*days:e.price;
+    extrasCost+=cost;
+    extrasLines.push(`<div class="os-row"><span class="os-label">${e.name}</span><span class="os-val">AED ${cost}</span></div>`);
+  });
+  const deliveryLoc=document.getElementById('b-location').value;
+  const deliverySurcharge=deliveryLoc.includes('Deliver to')&&!selectedExtras.has('delivery')?50:0;
+  const total=baseCost+extrasCost+deliverySurcharge;
+  document.getElementById('order-summary').innerHTML=`
+    <div class="os-row"><span class="os-label">${car.brand} ${car.name}</span><span class="os-val">AED ${car.price} × ${days} days</span></div>
+    <div class="os-row"><span class="os-label">Base rental</span><span class="os-val">AED ${baseCost.toLocaleString()}</span></div>
+    ${extrasLines.join('')}
+    ${deliverySurcharge?`<div class="os-row"><span class="os-label">Delivery fee</span><span class="os-val">AED ${deliverySurcharge}</span></div>`:''}
+    <div class="os-row"><span class="os-label">Total</span><span class="os-total">AED ${total.toLocaleString()}</span></div>`;
+  // store total for booking
+  document.getElementById('order-summary').dataset.total=total;
+  document.getElementById('order-summary').dataset.days=days;
+}
+
+function selPay(m){
+  payMethod=m;
+  ['card','cash','tabby'].forEach(x=>document.getElementById('pay-'+x).classList.toggle('selected',x===m));
+  document.getElementById('card-form').style.display=m==='card'?'block':'none';
+}
+
+function confirmBooking(){
+  const car=FLEET.find(c=>c.id===currentCarId);
+  const ref='DR-'+Math.floor(200000+Math.random()*799999);
+  const summary=document.getElementById('order-summary');
+  const total=parseInt(summary.dataset.total)||car.price;
+  const days=parseInt(summary.dataset.days)||1;
+  const from=document.getElementById('b-from').value;
+  const to=document.getElementById('b-to').value;
+  const name=document.getElementById('b-name').value;
+  const phone=document.getElementById('b-phone').value;
+  const loc=document.getElementById('b-location').value;
+  document.getElementById('booking-ref').textContent=ref;
+  document.getElementById('confirm-details').innerHTML=`
+    <div class="cd-row"><span class="cd-label">Car:</span>${car.brand} ${car.name} · ${car.color}</div>
+    <div class="cd-row"><span class="cd-label">Pickup:</span>${from} · ${loc}</div>
+    <div class="cd-row"><span class="cd-label">Return:</span>${to}</div>
+    <div class="cd-row"><span class="cd-label">Duration:</span>${days} day${days>1?'s':''}</div>
+    <div class="cd-row"><span class="cd-label">Customer:</span>${name}</div>
+    <div class="cd-row"><span class="cd-label">WhatsApp:</span>${phone}</div>
+    <div class="cd-row"><span class="cd-label">Payment:</span>${{card:'Card (charged)',cash:'Cash at pickup',tabby:'TABBY (4 installments)'}[payMethod]}</div>
+    <div class="cd-row"><span class="cd-label">Total:</span><span style="color:var(--blue);font-weight:700">AED ${total.toLocaleString()}</span></div>`;
+  bookings.unshift({ref,name,car:`${car.brand} ${car.name}`,from,to,days,total,status:'confirmed'});
+  modalStep=5;updateModalUI();renderAdmin();
+}
+
+function closeModal(){document.getElementById('booking-modal').classList.remove('open');document.body.style.overflow='';}
+function closeModalBg(e){if(e.target===document.getElementById('booking-modal'))closeModal();}
+
+// ── ADMIN ──
+function renderAdmin(){
+  const total=bookings.length;
+  const active=bookings.filter(b=>b.status==='active').length;
+  const rev=bookings.filter(b=>['confirmed','active','completed'].includes(b.status)).reduce((s,b)=>s+b.total,0);
+  const available=FLEET.filter(c=>c.available).length;
+  document.getElementById('a-total').textContent=total;
+  document.getElementById('a-active').textContent=active;
+  document.getElementById('a-revenue').textContent='AED '+rev.toLocaleString();
+  document.getElementById('a-available').textContent=available;
+  document.getElementById('admin-date').textContent=new Date().toLocaleDateString('en-AE',{weekday:'short',year:'numeric',month:'short',day:'numeric'});
+  const statusClass={confirmed:'sp-confirmed',active:'sp-active',completed:'sp-completed',pending:'sp-pending'};
+  document.getElementById('bookings-tbody').innerHTML=bookings.map((b,i)=>`
+    <tr>
+      <td style="font-family:monospace;font-size:0.76rem;color:var(--blue)">${b.ref}</td>
+      <td style="font-weight:500">${b.name}</td>
+      <td style="color:var(--muted)">${b.car}</td>
+      <td style="font-size:0.78rem">${b.from}</td>
+      <td style="font-size:0.78rem">${b.to}</td>
+      <td style="text-align:center">${b.days}</td>
+      <td style="font-weight:600">AED ${b.total.toLocaleString()}</td>
+      <td><span class="status-pill ${statusClass[b.status]||'sp-pending'}">${b.status.charAt(0).toUpperCase()+b.status.slice(1)}</span></td>
+      <td style="display:flex;gap:5px;"><button class="act-btn blue" onclick="showToast('📱 WhatsApp sent to ${b.name}')">📱</button><button class="act-btn" onclick="showToast('Viewing ${b.ref}')">View</button></td>
+    </tr>`).join('');
+}
+
+// ── VIEW SWITCH ──
+function showMainView(v,btn){
+  document.querySelectorAll('.view').forEach(vv=>vv.classList.remove('active'));
+  document.getElementById(`view-${v}`).classList.add('active');
+  document.querySelectorAll('.nav-tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(v==='admin') renderAdmin();
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{document.getElementById('main-nav').classList.toggle('scrolled',window.scrollY>60);});
+
+// ── TOAST ──
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+
+// ── INIT ──
+const today=new Date().toISOString().split('T')[0];
+const tomorrow=new Date(Date.now()+86400000).toISOString().split('T')[0];
+document.getElementById('s-from').value=today;
+document.getElementById('s-to').value=tomorrow;
+document.getElementById('b-from').value=today;
+document.getElementById('b-to').value=tomorrow;
+renderFleet();
+renderAdmin();
+</script>
+</body>
+</html>
